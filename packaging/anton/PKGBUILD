@@ -9,7 +9,7 @@ arch=('x86_64')
 url="https://github.com/Gsizm/vicinae"
 license=('GPL3')
 depends=('nodejs' 'qt6-base' 'qt6-svg' 'qt6-multimedia' 'layer-shell-qt' 'libqalculate' 'qtkeychain-qt6'
-         'qt6-declarative' 'syntax-highlighting')
+         'qt6-declarative' 'syntax-highlighting' 'cmark-gfm' 'openssl' 'protobuf' 'minizip' 'glibc')
 makedepends=('git' 'cmake' 'ninja' 'npm' 'jq' 'glaze' 'curl' 'qt6-shadertools' 'qt6-tools'
              'wayland-protocols' 'cmark-gfm')
 install=vicinae.install
