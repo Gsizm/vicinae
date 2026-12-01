@@ -275,7 +275,7 @@ template <> struct PreferenceSchema<AI::LocalFields> {
                 option(KeepLoaded::OneMinute, tr("1 minute")),
                 option(KeepLoaded::FiveMinutes, tr("5 minutes")),
                 option(KeepLoaded::FifteenMinutes, tr("15 minutes")),
-                option(KeepLoaded::Always, tr("Until Vicinae quits")),
+                option(KeepLoaded::Always, tr("Until Antcast quits")),
             };
           },
   };
@@ -301,7 +301,7 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "local",
         .label = "Built-in",
         .icon = BuiltinIcon::Vicinae,
-        .description = "Vicinae-managed models, mostly for dictation purposes.",
+        .description = "Antcast-managed models, mostly for dictation purposes.",
         .cardinality = Cardinality::Builtin,
         .category = Category::Builtin,
         .fields = +[] { return describePreferences<LocalFields>(); },

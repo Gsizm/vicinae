@@ -41,7 +41,7 @@ Flickable {
             SettingsRow {
                 visible: Platform.supports("globalShortcuts")
                 label: qsTr("Launcher hotkey")
-                description: qsTr("Global shortcut to toggle the Vicinae launcher.")
+                description: qsTr("Global shortcut to toggle the Antcast launcher.")
                 ShortcutField {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
@@ -94,7 +94,7 @@ Flickable {
         SettingsGroup {
             SettingsRow {
                 label: qsTr("Language")
-                description: qsTr("Requires restarting Vicinae to take effect.")
+                description: qsTr("Requires restarting Antcast to take effect.")
                 showSeparator: false
                 SearchableDropdown {
                     width: parent.width
@@ -114,7 +114,7 @@ Flickable {
         SettingsGroup {
             SettingsRow {
                 label: qsTr("Basic usage statistics")
-                description: qsTr("Send basic system and vicinae installation information on startup to help improve Vicinae.")
+                description: qsTr("Send basic system and Antcast installation information on startup to help improve Antcast.")
                 showSeparator: false
                 SettingsToggle {
                     checked: root.model.telemetrySystemInfo

@@ -21,7 +21,7 @@ AI::AbstractTool::RawToolTask ready(AI::AbstractTool::RawToolResult result) {
 using namespace config_tools;
 
 std::string ReadConfigTool::description() const {
-  return "Read the Vicinae configuration. Returns the default configuration, whose comments document every "
+  return "Read the Antcast configuration. Returns the default configuration, whose comments document every "
          "available key, followed by the user configuration file, which only contains the values the user "
          "overrides. Read it before changing the configuration with write_config.";
 }
@@ -47,7 +47,7 @@ AI::AbstractTool::RawToolTask ReadConfigTool::runRaw(std::string_view) {
 }
 
 std::string WriteConfigTool::description() const {
-  return "Change the Vicinae user configuration. Always call read_config first. The patch argument is a JSON "
+  return "Change the Antcast user configuration. Always call read_config first. The patch argument is a JSON "
          "merge patch (RFC 7386) applied to the user configuration file: only include the keys to change, "
          "nested objects are merged, arrays replace the existing value, and null removes a key so that it "
          "goes back to its default value. Keys must exist in the default configuration. Changes apply "

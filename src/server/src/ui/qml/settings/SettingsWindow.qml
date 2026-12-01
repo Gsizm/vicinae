@@ -56,7 +56,7 @@ Window {
     visible: false
     color: "transparent"
     flags: Qt.Window | Qt.WindowTitleHint | Qt.WindowCloseButtonHint | Qt.WindowMinimizeButtonHint
-    title: qsTr("Vicinae Settings")
+    title: qsTr("Antcast Settings")
 
     Shortcut {
         sequences: [StandardKey.Close, StandardKey.Quit]
@@ -244,7 +244,7 @@ Window {
                                     if (p === "Raycast")
                                         return qsTr("Imported from Raycast");
                                     if (p === "Vicinae")
-                                        return qsTr("From the Vicinae store");
+                                        return qsTr("From the Antcast store");
                                     if (p === "Local")
                                         return qsTr("Locally installed extension");
                                     return "";

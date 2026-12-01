@@ -12,7 +12,7 @@
 
 [Setup]
 AppId={{C698C8E4-B6C9-4C86-A9AA-520A6D2E45A1}
-AppName=Vicinae
+AppName=Antcast
 AppVersion={#AppVersion}
 ; the self updater checks this against the version announced by the release feed
 VersionInfoVersion={#AppVersion}
@@ -32,11 +32,11 @@ WizardStyle=modern
 SetupIconFile=vicinae.ico
 CloseApplications=force
 RestartApplications=no
-UninstallDisplayName=Vicinae
+UninstallDisplayName=Antcast
 UninstallDisplayIcon={app}\bin\vicinae-server.exe
 
 [Tasks]
-Name: "autostart"; Description: "Start Vicinae when you log in"
+Name: "autostart"; Description: "Start Antcast when you log in"
 
 [Files]
 Source: "{#StageDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -58,11 +58,11 @@ Root: HKCU; Subkey: "Software\Classes\com.raycast\DefaultIcon"; ValueType: strin
 Root: HKCU; Subkey: "Software\Classes\com.raycast\shell\open\command"; ValueType: string; ValueData: """{app}\bin\vicinae-url-handler.exe"" ""%1"""
 
 [Icons]
-Name: "{autoprograms}\Vicinae"; Filename: "{app}\bin\vicinae-server.exe"
-Name: "{userstartup}\Vicinae"; Filename: "{app}\bin\vicinae-server.exe"; Tasks: autostart
+Name: "{autoprograms}\Antcast"; Filename: "{app}\bin\vicinae-server.exe"
+Name: "{userstartup}\Antcast"; Filename: "{app}\bin\vicinae-server.exe"; Tasks: autostart
 
 [Run]
-Filename: "{app}\bin\vicinae-server.exe"; Description: "Launch Vicinae"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\bin\vicinae-server.exe"; Description: "Launch Antcast"; Flags: nowait postinstall skipifsilent
 ; relaunch after a self update (the server runs setup with /AUTOUPDATE=1)
 Filename: "{app}\bin\vicinae-server.exe"; Flags: nowait; Check: IsAutoUpdate
 

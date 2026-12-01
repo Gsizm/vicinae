@@ -49,7 +49,7 @@ LauncherWindowBase {
     maximumWidth: root._w + 2 * shadowPadding
     minimumHeight: expandedHeight
     maximumHeight: expandedHeight
-    title: qsTr("Vicinae Launcher")
+    title: qsTr("Antcast Launcher")
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
     color: "transparent"
     visible: false

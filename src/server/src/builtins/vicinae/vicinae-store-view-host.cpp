@@ -23,7 +23,7 @@ void VicinaeStoreViewHost::initialize() {
 
   m_store = context()->services->vicinaeStore();
 
-  setSearchPlaceholderText(tr("Browse Vicinae extensions"));
+  setSearchPlaceholderText(tr("Browse Antcast extensions"));
 
   connect(context()->services->extensionRegistry(), &ExtensionRegistry::extensionsChanged, this,
           &VicinaeStoreViewHost::refresh);

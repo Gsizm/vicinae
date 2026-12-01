@@ -225,11 +225,11 @@ public:
       path = pathFor(note.id);
       const QFileInfo info(path);
       if (!info.exists())
-        fail(Store::tr("This note was moved or deleted outside Vicinae. Save a copy to keep your changes."));
+        fail(Store::tr("This note was moved or deleted outside Antcast. Save a copy to keep your changes."));
       if (readOnly(info)) fail(Store::tr("This note is read-only. Save a copy to keep your changes."));
       if (revision(read(path)) != note.revision)
         fail(Store::tr(
-            "This note changed outside Vicinae. Save a copy to keep your changes, or reload the file."));
+            "This note changed outside Antcast. Save a copy to keep your changes, or reload the file."));
     }
     const auto bytes = QByteArray::fromStdString(note.markdown);
     if (const auto name = filename(note.title); !create && name != QFileInfo(path).completeBaseName()) {

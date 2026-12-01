@@ -104,7 +104,7 @@ public:
   };
   PreferenceMeta eraseOnStartup{
       .title = tr("Erase on startup"),
-      .description = tr("Erase clipboard history every time the vicinae server is started"),
+      .description = tr("Erase clipboard history every time the Antcast server is started"),
   };
   PreferenceMeta imageTaggingModel{
       .title = tr("Image tagging model"),

@@ -35,7 +35,7 @@ QString errorMessage(NSError *error) {
   if (error.code == errAEEventNotPermitted) {
     return QCoreApplication::translate(
         "AppleShortcuts",
-        "Allow Vicinae to control Shortcuts Events in System Settings > Privacy & Security > Automation.");
+        "Allow Antcast to control Shortcuts Events in System Settings > Privacy & Security > Automation.");
   }
   return QString::fromNSString(error.localizedDescription);
 }

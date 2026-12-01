@@ -15,7 +15,7 @@ Item {
             id: authorField
             label: qsTr("Author")
             error: root.host.authorError
-            info: qsTr('If you plan on submitting your extension to the <a href="vicinae://launch/core/store">Vicinae store</a>, this must exactly match your GitHub handle. Otherwise, you can set it to anything.')
+            info: qsTr('If you plan on submitting your extension to the <a href="vicinae://launch/core/store">Antcast store</a>, this must exactly match your GitHub handle. Otherwise, you can set it to anything.')
 
             FormTextInput {
                 text: root.host.author

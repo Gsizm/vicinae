@@ -134,7 +134,7 @@ public:
 
     if (mode == CLI::AppFormatMode::Normal && app->get_parent() == nullptr) {
       out << "\n";
-      out << "Learn more about Vicinae:        " << BLUE << "https://vicinae.com/docs" << RESET << "\n";
+      out << "Learn more about Antcast:        " << BLUE << "https://vicinae.com/docs" << RESET << "\n";
       out << "Join our Discord community:      " << CYAN << "https://vicinae.com/discord" << RESET << "\n";
     }
 
@@ -468,7 +468,7 @@ class AiAskCommand : public AbstractCommandLineCommand {
 
 class AiCommand : public AbstractCommandLineCommand {
   std::string id() const override { return "ai"; }
-  std::string description() const override { return "Use the AI models configured in Vicinae"; }
+  std::string description() const override { return "Use the AI models configured in Antcast"; }
 
 public:
   AiCommand() {
@@ -480,7 +480,7 @@ public:
 class McpCommand : public AbstractCommandLineCommand {
   std::string id() const override { return "mcp"; }
   std::string description() const override {
-    return "Run an MCP server over stdio, exposing the tools of the running Vicinae instance";
+    return "Run an MCP server over stdio, exposing the tools of the running Antcast instance";
   }
 
   bool run(CLI::App *) override {

@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Vicinae Browser Integration",
+  "name": "Antcast Browser Integration",
   "browser_specific_settings": {
     "gecko": {
       "id": "firefox@vicinae.com",
@@ -11,7 +11,7 @@
     }
   },
   "version": "1.0.0",
-  "description": "Connects to the Vicinae desktop app to search and switch browser tabs from the launcher.",
+  "description": "Connects to the Antcast desktop app to search and switch browser tabs from the launcher.",
   "homepage_url": "https://vicinae.com",
   "permissions": [
     "nativeMessaging",
@@ -32,7 +32,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Vicinae Browser Integration",
+    "default_title": "Antcast Browser Integration",
     "default_icon": {
 		"16": "icons/icon16.png",
 		"32": "icons/icon32.png"

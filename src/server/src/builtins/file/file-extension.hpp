@@ -69,7 +69,7 @@ public:
   };
   PreferenceMeta indexingPaths{
       .title = tr("Search paths"),
-      .description = tr("Directories that Vicinae will search"),
+      .description = tr("Directories that Antcast will search"),
       .kind = PreferenceMeta::Kind::Directories,
   };
   PreferenceMeta excludedIndexingPaths{

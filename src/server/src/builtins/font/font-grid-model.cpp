@@ -26,7 +26,7 @@ class SetAppFont : public AbstractAction {
 
 public:
   SetAppFont(const QString &family)
-      : AbstractAction(QCoreApplication::translate("SetAppFont", "Set as vicinae font"),
+      : AbstractAction(QCoreApplication::translate("SetAppFont", "Set as Antcast font"),
                        ImageURL::builtin(BuiltinIcon::Text)),
         m_family(family) {}
 };

@@ -80,7 +80,7 @@ void withMicrophoneAccess(const ApplicationContext *ctx, std::function<void()> s
   case MicrophoneStatus::Denied:
     ctx->navigation->pushView(new IntroViewHost(
         TranscribeCommand::tr("Allow microphone access"),
-        TranscribeCommand::tr("Dictation needs to hear you. Turn on the microphone for Vicinae in "
+        TranscribeCommand::tr("Dictation needs to hear you. Turn on the microphone for Antcast in "
                               "System Settings, then try again."),
         MICROPHONE_OFF_ICON, TranscribeCommand::tr("Open System Settings"), [ctx]() {
           vicinae::permissions::openMicrophoneSettings();

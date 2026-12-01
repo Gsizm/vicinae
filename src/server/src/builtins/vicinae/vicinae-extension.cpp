@@ -36,7 +36,7 @@ class OpenDiscordCommand : public BuiltinUrlCommand {
   QString id() const override { return "join-discord-server"; }
   QString name() const override { return tr("Join the Discord Server"); }
   QString description() const override {
-    return tr("Open link to join the official Vicinae discord server.");
+    return tr("Open link to join the official Antcast discord server.");
   }
   ImageURL iconUrl() const override {
     return ImageURL::builtin(BuiltinIcon::Discord).setBackgroundTint(Omnicast::ACCENT_COLOR);
@@ -49,8 +49,8 @@ class SponsorVicinaeCommand : public BuiltinUrlCommand {
   Q_DECLARE_TR_FUNCTIONS(SponsorVicinaeCommand)
 
   QString id() const override { return "sponsor"; }
-  QString name() const override { return tr("Donate to Vicinae"); }
-  QString description() const override { return tr("Open link to Vicinae's GitHub sponsor page"); }
+  QString name() const override { return tr("Donate to Antcast"); }
+  QString description() const override { return tr("Open link to Antcast's GitHub sponsor page"); }
   ImageURL iconUrl() const override {
     return ImageURL::builtin(BuiltinIcon::Heart).setBackgroundTint(Omnicast::ACCENT_COLOR);
   }
@@ -63,7 +63,7 @@ class OpenVicinaeConfig : public BuiltinCallbackCommand {
 
   QString id() const override { return "open-config-file"; }
   QString name() const override { return tr("Open Config File"); }
-  QString description() const override { return tr("Open the main vicinae configuration file"); }
+  QString description() const override { return tr("Open the main Antcast configuration file"); }
   ImageURL iconUrl() const override {
     return ImageURL::builtin(BuiltinIcon::Pencil).setBackgroundTint(Omnicast::ACCENT_COLOR);
   }
@@ -81,7 +81,7 @@ class ShowLogs : public BuiltinCallbackCommand {
 
   QString id() const override { return "show-logs"; }
   QString name() const override { return tr("Show Log File"); }
-  QString description() const override { return tr("Open the Vicinae log file in your file browser"); }
+  QString description() const override { return tr("Open the Antcast log file in your file browser"); }
   ImageURL iconUrl() const override {
     return ImageURL::builtin(BuiltinIcon::Paragraph).setBackgroundTint(Omnicast::ACCENT_COLOR);
   }
@@ -98,7 +98,7 @@ class OpenDefaultVicinaeConfig : public BuiltinCallbackCommand {
 
   QString id() const override { return "open-default-config"; }
   QString name() const override { return tr("Open Default Config File"); }
-  QString description() const override { return tr("Open the default vicinae configuration file"); }
+  QString description() const override { return tr("Open the default Antcast configuration file"); }
   ImageURL iconUrl() const override {
     return ImageURL::builtin(BuiltinIcon::Pencil).setBackgroundTint(SemanticColor::Accent);
   }
@@ -136,9 +136,9 @@ class OpenSettingsCommand : public BuiltinCallbackCommand {
   Q_DECLARE_TR_FUNCTIONS(OpenSettingsCommand)
 
   QString id() const override { return "settings"; }
-  QString name() const override { return tr("Open Vicinae Settings"); }
+  QString name() const override { return tr("Open Antcast Settings"); }
   QString description() const override {
-    return tr("Open the vicinae settings window, which is an independent floating window.");
+    return tr("Open the Antcast settings window, which is an independent floating window.");
   }
   ImageURL iconUrl() const override {
     return ImageURL::builtin(BuiltinIcon::Cog).setBackgroundTint(Omnicast::ACCENT_COLOR);
@@ -175,9 +175,9 @@ class ForgetTelemetryCommand : public BuiltinCallbackCommand {
   Q_DECLARE_TR_FUNCTIONS(ForgetTelemetryCommand)
 
   QString id() const override { return "forget-telemetry"; }
-  QString name() const override { return tr("Forget Past Vicinae Telemetry"); }
+  QString name() const override { return tr("Forget Past Antcast Telemetry"); }
   QString description() const override {
-    return tr("Asks the vicinae server to anonymize telemetry data that was sent with your vicinae instance "
+    return tr("Asks the Antcast server to anonymize telemetry data that was sent with your Antcast instance "
               "ID attached. The ID is only linked to your vicinae install, which has no direct relationship "
               "with your system.");
   }
@@ -200,7 +200,7 @@ class ForgetTelemetryCommand : public BuiltinCallbackCommand {
     telemetry->forget().then([toast, config](bool ok) {
       if (ok) {
         config->mergeWithUser({.telemetry = config::Partial<config::TelemetryConfig>{.systemInfo = false}});
-        toast->success(tr("Past telemetry was successfully detached from your vicinae user ID."));
+        toast->success(tr("Past telemetry was successfully detached from your Antcast user ID."));
       } else {
         toast->failure(tr("Failed to forget past telemetry data"));
       }
@@ -229,7 +229,7 @@ class IconBrowserCommand : public BuiltinViewCommand<BuiltinIconsViewHost> {
 
   QString id() const override { return "search-builtin-icons"; }
   QString name() const override { return tr("Search Builtin Icons"); }
-  QString description() const override { return tr("Search Vicinae builtin set of icons"); }
+  QString description() const override { return tr("Search Antcast builtin set of icons"); }
   bool isDefaultDisabled() const override { return true; }
   ImageURL iconUrl() const override {
     ImageURL icon{BuiltinIcon::Box};
@@ -245,7 +245,7 @@ class InspectLocalStorage : public BuiltinViewCommand<LocalStorageViewHost> {
   QString name() const override { return tr("Inspect Local Storage"); }
   bool isDefaultDisabled() const override { return true; }
   QString description() const override {
-    return tr("Browse data stored in Vicinae's local storage. This includes data stored for builtin "
+    return tr("Browse data stored in Antcast's local storage. This includes data stored for builtin "
               "extensions as well as third-party extensions making use of the LocalStorage API.");
   }
   ImageURL iconUrl() const override {
@@ -279,7 +279,7 @@ VicinaeExtension::VicinaeExtension() {
       {.id = "read_config",
        .title = QCoreApplication::translate("VicinaeExtension", "Read Configuration"),
        .description = QCoreApplication::translate("VicinaeExtension",
-                                                  "Read the default and current Vicinae configuration."),
+                                                  "Read the default and current Antcast configuration."),
        .icon = ImageURL::builtin(BuiltinIcon::Cog),
        .defaultPolicy = AI::ToolPolicy::Allow,
        .annotations = {.readOnly = true, .openWorld = false},
@@ -287,7 +287,7 @@ VicinaeExtension::VicinaeExtension() {
   registerTool(
       {.id = "write_config",
        .title = QCoreApplication::translate("VicinaeExtension", "Change Configuration"),
-       .description = QCoreApplication::translate("VicinaeExtension", "Change your Vicinae configuration."),
+       .description = QCoreApplication::translate("VicinaeExtension", "Change your Antcast configuration."),
        .icon = ImageURL::builtin(BuiltinIcon::Cog),
        .annotations = {.destructive = true, .openWorld = false},
        .create = [] { return std::make_unique<WriteConfigTool>(*ServiceRegistry::instance()->config()); }});

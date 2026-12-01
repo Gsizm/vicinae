@@ -29,17 +29,17 @@ class RaycastStoreCommand : public TypedCallbackCommand<StoreIntroPreferences> {
         QString intro = tr(R"(
 # Welcome to the Raycast Extension Store
 
-Vicinae provides direct integration with the official [Raycast store](https://www.raycast.com/store), allowing you to search and install Raycast extensions directly from Vicinae.
+Antcast provides direct integration with the official [Raycast store](https://www.raycast.com/store), allowing you to search and install Raycast extensions directly from Antcast.
 )");
         if constexpr (Raycast::hasCompatSheet()) {
           intro += tr(R"(
 Each extension has a colored compatibility indicator showing how well it works on Linux.
 
-Vicinae also has its own [extension store](vicinae://launch/core/store), which does not suffer from these limitations.
+Antcast also has its own [extension store](vicinae://launch/core/store), which does not suffer from these limitations.
 )");
         } else {
           intro += tr(R"(
-Vicinae also has its own [extension store](vicinae://launch/core/store).
+Antcast also has its own [extension store](vicinae://launch/core/store).
 )");
         }
         return intro;

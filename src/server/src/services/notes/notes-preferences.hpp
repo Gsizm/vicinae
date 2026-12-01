@@ -20,7 +20,7 @@ public:
   PreferenceMeta defaultDirectory{
       .title = tr("Default directory"),
       .description = tr("Save new notes as Markdown files in this directory. It is also included in search. "
-                        "Choose a writable directory, or leave unset to use Vicinae's notes directory."),
+                        "Choose a writable directory, or leave unset to use Antcast's notes directory."),
       .kind = PreferenceMeta::Kind::Directories,
       .required = false,
   };
@@ -34,7 +34,7 @@ public:
   PreferenceMeta fontSize{
       .title = tr("Font size"),
       .description = tr("Text size of the note editor and preview, in points. Leave empty to use the same "
-                        "size as the rest of Vicinae."),
+                        "size as the rest of Antcast."),
       .required = false,
   };
 };

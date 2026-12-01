@@ -931,7 +931,7 @@ void LauncherWindow::openFooterMenu() { m_footerPanel->toggle(true); }
 void LauncherWindow::buildFooterMenu() {
   auto state = std::make_unique<ActionPanelState>();
   state->setAutoSelectPrimary(false);
-  state->setTitle(QStringLiteral("Vicinae"));
+  state->setTitle(QStringLiteral("Antcast"));
   state->setId(QStringLiteral("footer-menu"));
 
   auto *appSection = state->createSection();
@@ -963,7 +963,7 @@ void LauncherWindow::buildFooterMenu() {
         ctx->services->appDb()->openTarget(makeVicinaeBugReportUrl());
         ctx->navigation->showHud(tr("Opened in browser"));
       }));
-  helpSection->addAction(new StaticAction(tr("About Vicinae"), ImageURL::builtin(BuiltinIcon::Info01),
+  helpSection->addAction(new StaticAction(tr("About Antcast"), ImageURL::builtin(BuiltinIcon::Info01),
                                           [](ApplicationContext *ctx) {
                                             ctx->navigation->closeWindow();
                                             ctx->settings->openTab(QStringLiteral("about"));

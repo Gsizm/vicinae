@@ -22,7 +22,7 @@ static bool guard(CommandController &ctrl) {
     auto empty = new EmptyViewHost(
         QCoreApplication::translate("browser-extension", "No browser connected"),
         QCoreApplication::translate("browser-extension",
-                                    "You need to connect at least one browser to vicinae using the browser "
+                                    "You need to connect at least one browser to Antcast using the browser "
                                     "extension in order to use this command."),
         ImageURL(BuiltinIcon::Link).setFill(SemanticColor::Red));
 
@@ -47,7 +47,7 @@ class CreateShortcutFromActiveBrowserTabCommand : public GuardedBuiltinCallbackC
   QString id() const override { return "shortcut-active-tab"; }
   QString name() const override { return tr("Create Shortcut from Active Tab"); }
   QString description() const override {
-    return tr("Create a vicinae shortcut from the currently active browser tab. May yield unexpected "
+    return tr("Create an Antcast shortcut from the currently active browser tab. May yield unexpected "
               "results if many browsers are connected at once.");
   }
   ImageURL iconUrl() const override {

@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Vicinae Deeplink Handler
-GenericName=Vicinae Deeplink Handler
-Comment=Open Vicinae Deeplinks
+Name=Antcast Deeplink Handler
+GenericName=Antcast Deeplink Handler
+Comment=Open Antcast Deeplinks
 Exec=vicinae %u
 Terminal=false
 Icon=vicinae

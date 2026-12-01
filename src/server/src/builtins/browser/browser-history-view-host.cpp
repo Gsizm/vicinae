@@ -169,12 +169,12 @@ QString BrowserHistoryViewHost::emptyTitle() const {
 QString BrowserHistoryViewHost::emptyDescription() const {
   switch (m_access) {
   case Access::NeedsPermission:
-    return tr("Allow the Vicinae browser extension to read your browsing history. Your browser will ask you "
+    return tr("Allow the Antcast browser extension to read your browsing history. Your browser will ask you "
               "to confirm.");
   case Access::NeedsUpdate:
-    return tr("Update the Vicinae browser extension to search your browsing history.");
+    return tr("Update the Antcast browser extension to search your browsing history.");
   case Access::NoBrowser:
-    return tr("You need to connect at least one browser to vicinae using the browser extension in order to "
+    return tr("You need to connect at least one browser to Antcast using the browser extension in order to "
               "use this command.");
   case Access::Granted:
     break;

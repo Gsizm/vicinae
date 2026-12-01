@@ -2,12 +2,12 @@ const CLOSE_DELAY_MS = 1500;
 
 const PERMISSIONS = {
 	bookmarks: {
-		title: "Search your bookmarks from Vicinae",
-		description: "Vicinae needs access to your bookmarks to list and search them. They are only shared with Vicinae on this computer.",
+		title: "Search your bookmarks from Antcast",
+		description: "Antcast needs access to your bookmarks to list and search them. They are only shared with Antcast on this computer.",
 	},
 	history: {
-		title: "Search your history from Vicinae",
-		description: "Vicinae needs access to your browsing history to search it and delete entries you choose. It is only shared with Vicinae on this computer, and nothing is deleted without your confirmation in Vicinae.",
+		title: "Search your history from Antcast",
+		description: "Antcast needs access to your browsing history to search it and delete entries you choose. It is only shared with Antcast on this computer, and nothing is deleted without your confirmation in Antcast.",
 	},
 };
 
@@ -25,13 +25,13 @@ function setDescription(text, state = "") {
 
 function showGranted() {
 	allowBtn.hidden = true;
-	setDescription("Access granted, you can go back to Vicinae.", "success");
+	setDescription("Access granted, you can go back to Antcast.", "success");
 	setTimeout(() => chrome.tabs.getCurrent((tab) => chrome.tabs.remove(tab.id)), CLOSE_DELAY_MS);
 }
 
 if (!info) {
 	titleEl.textContent = "Unknown permission";
-	setDescription(`Vicinae requested an unknown permission: ${permission}`, "error");
+	setDescription(`Antcast requested an unknown permission: ${permission}`, "error");
 } else {
 	titleEl.textContent = info.title;
 	setDescription(info.description);

@@ -10,7 +10,7 @@ static const char MARKDOWN[] = QT_TRANSLATE_NOOP("CreateExtensionSuccessViewHost
 
 Your new extension %1 has been succesfully created at `%2`.
 
-For commands from this extension to be picked up by Vicinae, you need to run your extension in development mode at least once:
+For commands from this extension to be picked up by Antcast, you need to run your extension in development mode at least once:
 
 ```bash
 cd '%2'
@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-You can learn more about extension development in the [Vicinae documentation](https://docs.vicinae.com/).
+You can learn more about extension development in the [Antcast documentation](https://docs.vicinae.com/).
 )");
 
 CreateExtensionSuccessViewHost::CreateExtensionSuccessViewHost(const ExtensionBoilerplateConfig &cfg,

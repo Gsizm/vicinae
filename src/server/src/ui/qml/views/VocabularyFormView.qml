@@ -19,7 +19,7 @@ Item {
 
             FormTextInput {
                 text: root.host.word
-                placeholder: qsTr("Vicinae")
+                placeholder: qsTr("Antcast")
                 hasError: wordField.error !== ""
                 onTextEdited: root.host.word = text
             }

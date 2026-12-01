@@ -132,7 +132,7 @@ std::optional<QString> GlobalShortcutService::probeBind(const Keyboard::Shortcut
 
   const QString probeId = QStringLiteral("@probe");
   auto bound =
-      m_backend->bindShortcut({.id = probeId, .trigger = shortcut, .description = QStringLiteral("Vicinae")});
+      m_backend->bindShortcut({.id = probeId, .trigger = shortcut, .description = QStringLiteral("Antcast")});
   m_backend->unbindShortcut(probeId);
 
   if (!bound) { return bound.error(); }

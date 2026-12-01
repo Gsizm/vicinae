@@ -11,11 +11,11 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "CompanyName", "Vicinae"
-            VALUE "FileDescription", "Vicinae"
+            VALUE "FileDescription", "Antcast"
             VALUE "FileVersion", "@VICINAE_GIT_TAG@"
             VALUE "InternalName", "vicinae-server"
             VALUE "OriginalFilename", "vicinae-server.exe"
-            VALUE "ProductName", "Vicinae"
+            VALUE "ProductName", "Antcast"
             VALUE "ProductVersion", "@VICINAE_GIT_TAG@"
         END
     END

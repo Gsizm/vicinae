@@ -59,7 +59,7 @@ const char *systemColorScheme() {
 using namespace theme_tools;
 
 std::string ReadThemesTool::description() const {
-  return "List the installed Vicinae themes and the active one, and return the theme file format: a "
+  return "List the installed Antcast themes and the active one, and return the theme file format: a "
          "commented "
          "TOML template documenting every available key, along with the source of the user's own themes. "
          "Read it before creating a theme with write_theme.";

@@ -29,7 +29,7 @@ AccessoryList InstalledExtensionsSection::displayAccessories(const ExtensionMani
              .icon = ImageURL::builtin(BuiltinIcon::Raycast)}};
   }
   if (m.isFromVicinaeStore()) {
-    return {{.text = "Vicinae",
+    return {{.text = "Antcast",
              .color = SemanticColor::Accent,
              .fillBackground = true,
              .icon = ImageURL::builtin(BuiltinIcon::Vicinae)}};

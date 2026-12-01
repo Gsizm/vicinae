@@ -12,7 +12,7 @@ class VicinaeStoreCommand : public TypedCallbackCommand<StoreIntroPreferences> {
 
   QString id() const override { return "store"; }
   QString name() const override { return QStringLiteral("Extension Store"); }
-  QString description() const override { return tr("Install extensions from the Vicinae store"); }
+  QString description() const override { return tr("Install extensions from the Antcast store"); }
   QString extensionId() const override { return "vicinae"; }
   QString commandId() const override { return "store"; }
   ImageURL iconUrl() const override {

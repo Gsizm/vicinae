@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Vicinae
-GenericName=Vicinae
+Name=Antcast
+GenericName=Antcast
 Comment=A focused launcher for your desktop
 Exec=vicinae server --replace
 Terminal=false
@@ -13,13 +13,13 @@ StartupWMClass=vicinae
 StartupNotify=false
 
 [Desktop Action open]
-Name=Open Vicinae Window
+Name=Open Antcast Window
 Exec=vicinae open
 
 [Desktop Action close]
-Name=Close Vicinae Window
+Name=Close Antcast Window
 Exec=vicinae close
 
 [Desktop Action toggle]
-Name=Toggle Vicinae Window
+Name=Toggle Antcast Window
 Exec=vicinae toggle

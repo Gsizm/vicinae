@@ -78,7 +78,7 @@ Flickable {
             SettingsRow {
                 visible: Platform.supports("iconThemeSelection")
                 label: qsTr("Icon Theme")
-                description: qsTr("The icon theme used for system icons (applications, mime types, folder icons...). Does not affect builtin Vicinae icons.")
+                description: qsTr("The icon theme used for system icons (applications, mime types, folder icons...). Does not affect builtin Antcast icons.")
                 showSeparator: false
                 SearchableDropdown {
                     width: parent.width
@@ -145,7 +145,7 @@ Flickable {
             SettingsRow {
                 visible: Platform.supports("layerShell")
                 label: qsTr("Use layer shell")
-                description: qsTr("Anchor the launcher as a Wayland layer surface (wlr-layer-shell) instead of a regular window. May require reopening Vicinae to fully apply.")
+                description: qsTr("Anchor the launcher as a Wayland layer surface (wlr-layer-shell) instead of a regular window. May require reopening Antcast to fully apply.")
                 SettingsToggle {
                     checked: root.model.layerShellEnabled
                     onToggled: checked => root.model.layerShellEnabled = checked
@@ -155,7 +155,7 @@ Flickable {
             SettingsRow {
                 visible: Platform.supports("clientSideDecorations")
                 label: qsTr("Client-side decorations")
-                description: qsTr("Let Vicinae draw its own rounded borders and shadow instead of relying on the windowing system.")
+                description: qsTr("Let Antcast draw its own rounded borders and shadow instead of relying on the windowing system.")
                 SettingsToggle {
                     checked: root.model.clientSideDecorations
                     onToggled: checked => root.model.clientSideDecorations = checked
@@ -222,7 +222,7 @@ Flickable {
 
             SettingsRow {
                 label: qsTr("Native font rendering")
-                description: qsTr("Use the platform's native text rendering for system-consistent text. Disable for Qt distance-field rendering (usually faster). May require reopening Vicinae to fully apply.")
+                description: qsTr("Use the platform's native text rendering for system-consistent text. Disable for Qt distance-field rendering (usually faster). May require reopening Antcast to fully apply.")
                 SettingsToggle {
                     checked: root.model.nativeTextRendering
                     onToggled: checked => root.model.nativeTextRendering = checked

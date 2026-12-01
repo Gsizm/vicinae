@@ -25,7 +25,7 @@ template <> struct PreferenceSchema<DictationPreferences> {
   PreferenceMeta model{
       .title = tr("Transcription model"),
       .description =
-          tr("Model used to turn your voice into text. You can configure cloud options, or Vicinae "
+          tr("Model used to turn your voice into text. You can configure cloud options, or Antcast "
              "can download and run local transcription models for you."),
       .required = false,
       .sections =
