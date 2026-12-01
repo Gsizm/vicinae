@@ -48,7 +48,7 @@ std::expected<SerializedShortcut, std::string> ShortcutDatabase::addShortcut(std
                                                                              std::string_view url,
                                                                              std::string_view app) {
   if (m_shortcuts.size() >= MAX_SHORTCUTS) {
-    return std::unexpected(std::format("Shortcut limit reached ({})", MAX_SHORTCUTS));
+    return std::unexpected(std::format("Quicklink limit reached ({})", MAX_SHORTCUTS));
   }
 
   auto now = static_cast<std::uint64_t>(QDateTime::currentSecsSinceEpoch());
@@ -86,7 +86,7 @@ std::expected<void, std::string> ShortcutDatabase::updateShortcut(std::string_vi
     return setShortcuts(m_shortcuts);
   }
 
-  return std::unexpected("No shortcut with that ID");
+  return std::unexpected("No quicklink with that ID");
 }
 
 std::expected<SerializedShortcut, std::string> ShortcutDatabase::removeShortcut(std::string_view id) {
@@ -100,7 +100,7 @@ std::expected<SerializedShortcut, std::string> ShortcutDatabase::removeShortcut(
     return shortcut;
   }
 
-  return std::unexpected("No such shortcut");
+  return std::unexpected("No such quicklink");
 }
 
 std::expected<void, std::string> ShortcutDatabase::registerVisit(std::string_view id) {
@@ -111,7 +111,7 @@ std::expected<void, std::string> ShortcutDatabase::registerVisit(std::string_vie
     return setShortcuts(m_shortcuts);
   }
 
-  return std::unexpected("No shortcut with that ID");
+  return std::unexpected("No quicklink with that ID");
 }
 
 bool ShortcutDatabase::reload() {
@@ -123,7 +123,7 @@ bool ShortcutDatabase::reload() {
 
 std::expected<void, std::string> ShortcutDatabase::setShortcuts(std::span<SerializedShortcut> shortcuts) {
   if (const auto error = glz::write_file_json(shortcuts, m_path.string(), m_buf)) {
-    return std::unexpected(std::format("Failed to save shortcuts on disk: {}", glz::format_error(error)));
+    return std::unexpected(std::format("Failed to save quicklinks on disk: {}", glz::format_error(error)));
   }
 
   if (m_writeHook) m_writeHook();

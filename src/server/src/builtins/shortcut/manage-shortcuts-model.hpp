@@ -14,7 +14,7 @@ template <> struct fuzzy::FuzzySearchable<std::shared_ptr<Shortcut>> {
 class ManageShortcutsSection : public FuzzySection<std::shared_ptr<Shortcut>> {
 public:
   QString sectionName() const override {
-    return QCoreApplication::translate("ManageShortcutsSection", "Shortcuts ({count})");
+    return QCoreApplication::translate("ManageShortcutsSection", "Quicklinks ({count})");
   }
 
   void setOnShortcutSelected(std::function<void(const std::shared_ptr<Shortcut> &)> cb) {

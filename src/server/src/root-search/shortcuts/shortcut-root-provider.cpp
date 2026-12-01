@@ -67,7 +67,7 @@ RootShortcutItem::fallbackActionPanel(ApplicationContext *ctx, const RootItemMet
 
 std::vector<QString> RootShortcutItem::keywords() const { return {m_link->url()}; }
 
-QString RootShortcutItem::typeDisplayName() const { return tr("Shortcut"); }
+QString RootShortcutItem::typeDisplayName() const { return tr("Quicklink"); }
 
 EntrypointId RootShortcutItem::uniqueId() const {
   return EntrypointId{"shortcuts", m_link->id().toStdString()};
@@ -78,7 +78,7 @@ QString RootShortcutItem::title() const { return m_link->name(); }
 double RootShortcutItem::baseScoreWeight() const { return 1.4; }
 
 AccessoryList RootShortcutItem::accessories() const {
-  return {{.text = tr("Shortcut"), .color = SemanticColor::TextMuted}};
+  return {{.text = tr("Quicklink"), .color = SemanticColor::TextMuted}};
 }
 
 bool RootShortcutItem::isSuitableForFallback() const { return m_link->arguments().size() == 1; }
@@ -120,7 +120,7 @@ std::vector<std::shared_ptr<RootItem>> ShortcutRootProvider::loadItems() const {
 };
 
 QString ShortcutRootProvider::displayName() const {
-  return QCoreApplication::translate("ShortcutRootProvider", "Shortcuts");
+  return QCoreApplication::translate("ShortcutRootProvider", "Quicklinks");
 }
 
 ImageURL ShortcutRootProvider::icon() const {

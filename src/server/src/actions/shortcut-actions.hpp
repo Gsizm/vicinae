@@ -84,14 +84,14 @@ public:
     if (m_clearSearch) ctx->navigation->clearSearchText();
   }
 
-  QString title() const override { return tr("Open shortcut"); }
+  QString title() const override { return tr("Open quicklink"); }
 
 public:
   void setClearSearch(bool value) { m_clearSearch = value; }
 
   OpenShortcutAction(const std::shared_ptr<Shortcut> &shortcut, const std::vector<QString> &arguments,
                      const std::shared_ptr<AbstractApplication> &app = nullptr)
-      : AbstractAction(tr("Open shortcut"), shortcut->icon()), m_shortcut(shortcut), m_arguments(arguments),
+      : AbstractAction(tr("Open quicklink"), shortcut->icon()), m_shortcut(shortcut), m_arguments(arguments),
         m_app(app) {}
 };
 
@@ -118,7 +118,7 @@ public:
 
   OpenCompletedShortcutAction(const std::shared_ptr<Shortcut> &shortcut,
                               const std::shared_ptr<AbstractApplication> &app = nullptr)
-      : AbstractAction(QCoreApplication::translate("OpenCompletedShortcutAction", "Open shortcut"),
+      : AbstractAction(QCoreApplication::translate("OpenCompletedShortcutAction", "Open quicklink"),
                        shortcut->icon()),
         m_shortcut(shortcut), m_app(app) {}
 };
@@ -134,7 +134,7 @@ class OpenShortcutFromSearchText : public AbstractAction {
 
 public:
   OpenShortcutFromSearchText(const std::shared_ptr<Shortcut> &shortcut)
-      : AbstractAction(QCoreApplication::translate("OpenShortcutFromSearchText", "Open shortcut"),
+      : AbstractAction(QCoreApplication::translate("OpenShortcutFromSearchText", "Open quicklink"),
                        shortcut->icon()),
         m_shortcut(shortcut) {}
 };
@@ -150,7 +150,7 @@ public:
   }
 
   EditShortcutAction(const std::shared_ptr<Shortcut> &shortcut, const QList<QString> &args = {})
-      : AbstractAction(QCoreApplication::translate("EditShortcutAction", "Edit shortcut"),
+      : AbstractAction(QCoreApplication::translate("EditShortcutAction", "Edit quicklink"),
                        ImageURL::builtin(BuiltinIcon::Pencil)),
         m_shortcut(shortcut) {}
 };
@@ -217,7 +217,7 @@ public:
         ImageURL::builtin(BuiltinIcon::Bolt).setBackgroundTint(SemanticColor::Purple));
   }
 
-  CreateShortcutAction(Prefill prefill, const QString &title = tr("Create shortcut"),
+  CreateShortcutAction(Prefill prefill, const QString &title = tr("Create quicklink"),
                        const ImageURL &icon = ImageURL::builtin(BuiltinIcon::Link))
       : AbstractAction(title, icon), m_prefill(std::move(prefill)) {}
 
@@ -270,7 +270,7 @@ public:
   }
 
   CopyShortcutAction(const std::shared_ptr<Shortcut> &shortcut)
-      : AbstractAction(tr("Copy shortcut"), BuiltinIcon::CopyClipboard), m_shortcut(shortcut) {}
+      : AbstractAction(tr("Copy quicklink"), BuiltinIcon::CopyClipboard), m_shortcut(shortcut) {}
 
 private:
   std::shared_ptr<Shortcut> m_shortcut;

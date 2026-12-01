@@ -34,7 +34,7 @@ public:
     focusTab->setShortcut(Keyboard::Shortcut::enter());
 
     auto convertToShortcut = new CreateShortcutAction(
-        {.link = tab.url.c_str(), .name = tab.title.c_str()}, tr("Convert to shortcut"),
+        {.link = tab.url.c_str(), .name = tab.title.c_str()}, tr("Convert to quicklink"),
         ImageURL(BuiltinIcon::ArrowsContract).setBackgroundTint(SemanticColor::Red));
 
     auto closeTab = new StaticAction(tr("Close tab"), BuiltinIcon::Trash, [tab](ApplicationContext *ctx) {

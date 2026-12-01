@@ -16,7 +16,7 @@ Item {
 
             FormTextInput {
                 text: root.host.name
-                placeholder: qsTr("Shortcut Name")
+                placeholder: qsTr("Quicklink Name")
                 onTextEdited: root.host.name = text
             }
         }

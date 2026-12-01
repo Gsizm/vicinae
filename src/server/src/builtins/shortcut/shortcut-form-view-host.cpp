@@ -193,17 +193,17 @@ void ShortcutFormViewHost::submit() {
   if (m_mode == Mode::Edit) {
     bool const updated = m_service->updateShortcut(m_initialShortcut->id(), m_name, iconId, m_link, appId);
     if (!updated) {
-      toast->failure(tr("Failed to update shortcut"));
+      toast->failure(tr("Failed to update quicklink"));
       return;
     }
-    toast->success(tr("Shortcut updated"));
+    toast->success(tr("Quicklink updated"));
   } else {
     bool const created = m_service->createShortcut(m_name, iconId, m_link, appId);
     if (!created) {
-      toast->failure(tr("Failed to create shortcut"));
+      toast->failure(tr("Failed to create quicklink"));
       return;
     }
-    toast->success(tr("Shortcut created"));
+    toast->success(tr("Quicklink created"));
   }
 
   popSelf();

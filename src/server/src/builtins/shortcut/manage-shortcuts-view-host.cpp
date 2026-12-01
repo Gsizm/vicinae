@@ -23,7 +23,7 @@ void ManageShortcutsViewHost::initialize() {
   m_section.setOnShortcutSelected([this](const std::shared_ptr<Shortcut> &s) { loadDetail(s); });
   model()->addSource(&m_section);
 
-  setSearchPlaceholderText(tr("Search shortcuts..."));
+  setSearchPlaceholderText(tr("Search quicklinks..."));
 
   connect(m_shortcutService, &ShortcutService::shortcutSaved, this, &ManageShortcutsViewHost::reload);
   connect(m_shortcutService, &ShortcutService::shortcutUpdated, this, &ManageShortcutsViewHost::reload);

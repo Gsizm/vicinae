@@ -45,9 +45,9 @@ class CreateShortcutFromActiveBrowserTabCommand : public GuardedBuiltinCallbackC
   Q_DECLARE_TR_FUNCTIONS(CreateShortcutFromActiveBrowserTabCommand)
 
   QString id() const override { return "shortcut-active-tab"; }
-  QString name() const override { return tr("Create Shortcut from Active Tab"); }
+  QString name() const override { return tr("Create Quicklink from Active Tab"); }
   QString description() const override {
-    return tr("Create an Antcast shortcut from the currently active browser tab. May yield unexpected "
+    return tr("Create an Antcast quicklink from the currently active browser tab. May yield unexpected "
               "results if many browsers are connected at once.");
   }
   ImageURL iconUrl() const override {

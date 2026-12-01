@@ -39,7 +39,7 @@ BrowserHistorySection::buildActionPanel(const BrowserHistoryItem &item) const {
   auto copyTitle = new CopyToClipboardAction(Clipboard::Text(title), tr("Copy Title"));
 
   auto convertToShortcut =
-      new CreateShortcutAction({.link = url, .name = title}, tr("Convert to shortcut"),
+      new CreateShortcutAction({.link = url, .name = title}, tr("Convert to quicklink"),
                                ImageURL(BuiltinIcon::ArrowsContract).setBackgroundTint(SemanticColor::Red));
 
   auto toggleDetail = new StaticAction(m_detailVisible ? tr("Hide Details") : tr("Show Details"),

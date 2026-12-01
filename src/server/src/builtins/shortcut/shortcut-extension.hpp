@@ -10,7 +10,7 @@ namespace {
 class CreateShortcutCommand : public BuiltinViewCommand<ShortcutFormViewHost> {
   QString id() const override { return "create"; }
   QString name() const override {
-    return QCoreApplication::translate("CreateShortcutCommand", "Create Shortcut");
+    return QCoreApplication::translate("CreateShortcutCommand", "Create Quicklink");
   }
 
   ImageURL iconUrl() const override {
@@ -23,7 +23,7 @@ class CreateShortcutCommand : public BuiltinViewCommand<ShortcutFormViewHost> {
 class ManageShortcutsCommand : public BuiltinViewCommand<ManageShortcutsViewHost> {
   QString id() const override { return "manage"; }
   QString name() const override {
-    return QCoreApplication::translate("ManageShortcutsCommand", "Manage Shortcuts");
+    return QCoreApplication::translate("ManageShortcutsCommand", "Manage Quicklinks");
   }
   ImageURL iconUrl() const override {
     return ImageURL::builtin(BuiltinIcon::Bolt).setBackgroundTint(SemanticColor::Purple);
@@ -34,7 +34,7 @@ class ManageShortcutsCommand : public BuiltinViewCommand<ManageShortcutsViewHost
 class ShortcutExtension : public BuiltinCommandRepository {
   QString id() const override { return "manage-shortcuts"; }
   QString displayName() const override {
-    return QCoreApplication::translate("ShortcutExtension", "Manage Shortcuts");
+    return QCoreApplication::translate("ShortcutExtension", "Manage Quicklinks");
   }
   ImageURL iconUrl() const override {
     return ImageURL::builtin(BuiltinIcon::Bolt).setBackgroundTint(SemanticColor::Purple);
