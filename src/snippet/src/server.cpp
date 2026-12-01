@@ -482,7 +482,8 @@ void SnippetService::listen(snippet_gen::Server &rpcServer) {
             }
           } else if (wordSep) {
             if (snippet.trigger.size() + 1 > m_text.size()) continue;
-            if (std::string_view(m_text).substr(0, m_text.size() - 1).ends_with(snippet.trigger)) {
+            if (std::string_view(m_text).substr(0, m_text.size() - 1).ends_with(snippet.trigger) &&
+                startsAtWordBoundary(m_text.substr(0, m_text.size() - 1), snippet.trigger)) {
               emitExpansion(snippet);
               break;
             }
