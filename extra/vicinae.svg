@@ -1,11 +1,30 @@
-<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs>
-    <mask id="crescentMask">
-      <rect width="200" height="200" fill="black"/>
-      <circle cx="100" cy="100" r="65" fill="white"/>
-      <circle cx="150" cy="100" r="60" fill="black"/>
-    </mask>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#D7263D"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <circle cx="100" cy="100" r="80" fill="#ffffff" stroke="#000000" stroke-width="4"/>
-  <circle cx="100" cy="100" r="70" fill="#000000" mask="url(#crescentMask)"/>
+  <rect x="100" y="100" width="824" height="824" rx="190" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="190" fill="url(#shine)"/>
+  <g transform="translate(22 18) rotate(-35 512 512)" fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <!-- antennae -->
+    <path d="M492 300 C470 250 440 225 405 215" fill="none" stroke-width="22"/>
+    <path d="M532 300 C554 250 584 225 619 215" fill="none" stroke-width="22"/>
+    <!-- legs -->
+    <path d="M490 455 L400 410 L355 360" fill="none" stroke-width="24"/>
+    <path d="M534 455 L624 410 L669 360" fill="none" stroke-width="24"/>
+    <path d="M488 490 L385 500 L335 540" fill="none" stroke-width="24"/>
+    <path d="M536 490 L639 500 L689 540" fill="none" stroke-width="24"/>
+    <path d="M492 520 L410 580 L395 650" fill="none" stroke-width="24"/>
+    <path d="M532 520 L614 580 L629 650" fill="none" stroke-width="24"/>
+    <!-- body -->
+    <circle cx="512" cy="345" r="58" stroke="none"/>
+    <ellipse cx="512" cy="478" rx="50" ry="68" stroke="none"/>
+    <ellipse cx="512" cy="660" rx="92" ry="125" stroke="none"/>
+  </g>
 </svg>
