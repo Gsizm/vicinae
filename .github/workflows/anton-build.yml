@@ -10,11 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       mac_runner:
-        description: macOS runner label (macos-15-intel builds x86_64, runs under Rosetta when arm64 runners are short)
-        default: macos-15
+        description: macOS runner label 
+        default: macos-26
 
 concurrency:
-  group: anton-build-${{ github.ref }}-${{ inputs.mac_runner || 'macos-15' }}
+  group: anton-build-${{ github.ref }}-${{ inputs.mac_runner || 'macos-26' }}
   cancel-in-progress: true
 
 jobs:
@@ -54,8 +54,8 @@ jobs:
           if-no-files-found: error
 
   macos:
-    # macos-26 runners were unavailable for hours on 2026-12-01; macos-15 with the newest Xcode works the same.
-    runs-on: ${{ inputs.mac_runner || 'macos-15' }}
+    # Needs Xcode 26.6+ (libc++ join_with, variant compare); only the macos-26 image has it (2026-12-01).
+    runs-on: ${{ inputs.mac_runner || 'macos-26' }}
     timeout-minutes: 90
     env:
       QT_VERSION: 6.11.1
