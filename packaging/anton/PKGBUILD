@@ -1,10 +1,10 @@
 # Arch package of Anton's Vicinae fork (Gsizm/vicinae, branch anton), built from the checked-out tree.
 # Based on the AUR "vicinae" PKGBUILD. Set VICINAE_SRC to the source tree and VICINAE_VERSION (e.g. 0.31.0.r3).
 # shellcheck disable=SC2034,SC2154
-pkgname=vicinae
+pkgname=antcast
 pkgver=${VICINAE_VERSION:-0.0.0}
 pkgrel=1
-pkgdesc="A focused launcher for your desktop (Anton's fork)"
+pkgdesc="Antcast: Anton's launcher (fork of Vicinae)"
 arch=('x86_64')
 url="https://github.com/Gsizm/vicinae"
 license=('GPL3')
@@ -15,6 +15,7 @@ makedepends=('git' 'cmake' 'ninja' 'npm' 'jq' 'glaze' 'curl' 'qt6-shadertools' '
 install=vicinae.install
 provides=("vicinae")
 conflicts=("vicinae" "vicinae-bin" "vicinae-git")
+replaces=("vicinae-bin")
 source=("vicinae.hook")
 sha256sums=('SKIP')
 
@@ -34,4 +35,5 @@ build() {
 package() {
   DESTDIR="$pkgdir" cmake --install "$srcdir/build"
   install -Dm644 "$srcdir/vicinae.hook" "$pkgdir/usr/share/libalpm/hooks/vicinae.hook"
+  ln -s vicinae "$pkgdir/usr/bin/antcast"
 }

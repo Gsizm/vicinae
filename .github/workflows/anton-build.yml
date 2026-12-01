@@ -1,4 +1,4 @@
-# Builds Anton's fork for his two machines on free GitHub-hosted runners (public repo):
+# Builds Antcast (Anton's fork of Vicinae) for his two machines on free GitHub-hosted runners (public repo):
 #   - Arch Linux package (.pkg.tar.zst) for the Omarchy laptop
 #   - macOS app bundle (ad-hoc signed; re-signed locally with a stable identity on the Mac)
 # Upstream workflows use Depot runners this fork cannot reach; they stay unused here.
@@ -18,9 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     container: archlinux:latest
     steps:
+      - name: Use Omarchy's stable package mirror (the laptop's library versions)
+        run: |
+          printf 'Server = https://stable-mirror.omarchy.org/$repo/os/$arch\n' > /etc/pacman.d/mirrorlist
+          pacman -Syyuu --noconfirm
       - name: Install dependencies
         run: |
-          pacman -Syu --needed --noconfirm base-devel git cmake ninja nodejs npm jq glaze curl \
+          pacman -S --needed --noconfirm base-devel git cmake ninja nodejs npm jq glaze curl \
             qt6-base qt6-svg qt6-multimedia qt6-declarative qt6-shadertools qt6-tools layer-shell-qt \
             libqalculate qtkeychain-qt6 syntax-highlighting wayland-protocols cmark-gfm \
             protobuf minizip rapidfuzz-cpp extra-cmake-modules
@@ -40,7 +44,7 @@ jobs:
             makepkg --nodeps --noconfirm
       - uses: actions/upload-artifact@v4
         with:
-          name: vicinae-arch
+          name: antcast-arch
           path: /tmp/pkg/*.pkg.tar.zst
           retention-days: 30
           if-no-files-found: error
@@ -72,10 +76,10 @@ jobs:
       - name: Bundle
         run: make mac-bundle
       - name: Zip app
-        run: ditto -c -k --keepParent build/bin/Vicinae.app Vicinae-macos.zip
+        run: mv build/bin/Vicinae.app build/bin/Antcast.app && ditto -c -k --keepParent build/bin/Antcast.app Antcast-macos.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: vicinae-macos
-          path: Vicinae-macos.zip
+          name: antcast-macos
+          path: Antcast-macos.zip
           retention-days: 30
           if-no-files-found: error
