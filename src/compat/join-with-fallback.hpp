@@ -2,9 +2,9 @@
 // Older Apple libc++ (Intel macOS runner images) lacks std::views::join_with.
 // Every use in this tree joins ranges of chars and ends in a string, so the fallback
 // joins eagerly into std::string; a following `| std::ranges::to<std::string>()` still works.
-#if defined(__cplusplus) && __cplusplus >= 202002L
+#ifdef __cplusplus
 #include <version>
-#if defined(__cpp_lib_ranges) && !defined(__cpp_lib_ranges_join_with) || defined(VICINAE_FORCE_JOIN_WITH_FALLBACK)
+#if !defined(__cpp_lib_ranges_join_with) || defined(VICINAE_FORCE_JOIN_WITH_FALLBACK)
 #include <ranges>
 #include <string>
 #include <utility>
