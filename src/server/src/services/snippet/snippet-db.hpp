@@ -90,6 +90,9 @@ public:
 
   std::vector<snippet::SerializedSnippet> snippets() const;
 
+  /// Re-read the file. Keeps the current snippets and returns false if the file cannot be parsed.
+  bool reload();
+
   snippet::SerializedSnippet *findByKeyword(std::string_view keyword);
   snippet::SerializedSnippet *findByVoicePhrase(std::string_view phrase);
 
@@ -98,6 +101,7 @@ public:
 
 protected:
   std::expected<std::vector<snippet::SerializedSnippet>, std::string> loadSnippets();
+  void migrateExpansionApps();
 
 private:
   std::string m_buf;

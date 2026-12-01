@@ -7,6 +7,7 @@
 #include "services/window-manager/window-manager.hpp"
 #include "abstract-snippet-server.hpp"
 #include "snippet-db.hpp"
+#include "services/file-watch/json-file-watcher.hpp"
 #include <qguiapplication.h>
 #include <qobject.h>
 #include <QTimer>
@@ -25,7 +26,7 @@ public:
   SnippetService(const std::filesystem::path &path, AbstractSnippetServer &snippetServer, WindowManager &wm,
                  AppRuntime &appRuntime, AppService &appService, ClipboardService &clipboard)
       : m_server(snippetServer), m_db(path), m_appRuntime(appRuntime), m_appService(appService),
-        m_clipboard(clipboard) {
+        m_clipboard(clipboard), m_fileWatcher(path, [this]() { reloadFromDisk(); }) {
     connect(&m_server, &AbstractSnippetServer::keywordTriggered, this, &SnippetService::handleKeywordTrigger);
     connect(&m_server, &AbstractSnippetServer::undoTriggered, this, &SnippetService::handleUndo);
     connect(&m_server, &AbstractSnippetServer::ready, this, &SnippetService::syncServerState);
@@ -37,6 +38,7 @@ public:
 
   auto createSnippet(const snippet::SnippetPayload &payload) {
     auto res = m_db.addSnippet(payload);
+    m_fileWatcher.markSeen();
     if (!res) return res;
 
     if (const auto e = payload.expansion) {
@@ -57,6 +59,7 @@ public:
     }
 
     auto res = m_db.updateSnippet(id, payload);
+    m_fileWatcher.markSeen();
     if (res) {
       const auto newKeyword = payload.expansion ? std::optional{payload.expansion->keyword} : std::nullopt;
 
@@ -76,6 +79,7 @@ public:
 
   auto removeSnippet(std::string_view id) {
     auto res = m_db.removeSnippet(id);
+    m_fileWatcher.markSeen();
 
     if (!res) return res;
     if (res->expansion) { m_server.unregisterSnippet(res->expansion->keyword); }
@@ -132,6 +136,25 @@ public:
   }
 
 private:
+  /// The file was changed by another process (e.g. a sync tool): reload it and re-register keywords.
+  void reloadFromDisk() {
+    std::vector<std::string> oldKeywords;
+    for (const auto &snippet : m_db.snippets()) {
+      if (snippet.expansion) oldKeywords.emplace_back(snippet.expansion->keyword);
+    }
+
+    if (!m_db.reload()) return;
+
+    m_undoRecord.reset();
+    for (const auto &keyword : oldKeywords) {
+      m_server.unregisterSnippet(keyword);
+    }
+    syncServerState();
+    qInfo() << "Reloaded" << m_db.snippets().size() << "snippets changed on disk";
+
+    emit snippetsChanged();
+  }
+
   struct UndoRecord {
     std::string trigger;
     QString expandedText;
@@ -227,4 +250,5 @@ private:
   int m_keyDelayUs = DEFAULT_KEY_DELAY_US;
   std::string m_layout;
   std::optional<UndoRecord> m_undoRecord;
+  JsonFileWatcher m_fileWatcher;
 };

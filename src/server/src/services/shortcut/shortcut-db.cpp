@@ -114,12 +114,18 @@ std::expected<void, std::string> ShortcutDatabase::registerVisit(std::string_vie
   return std::unexpected("No shortcut with that ID");
 }
 
-void ShortcutDatabase::reload() { m_shortcuts = loadShortcuts().value_or(std::vector<SerializedShortcut>{}); }
+bool ShortcutDatabase::reload() {
+  auto loaded = loadShortcuts();
+  if (!loaded) return false;
+  m_shortcuts = std::move(loaded).value();
+  return true;
+}
 
 std::expected<void, std::string> ShortcutDatabase::setShortcuts(std::span<SerializedShortcut> shortcuts) {
   if (const auto error = glz::write_file_json(shortcuts, m_path.string(), m_buf)) {
     return std::unexpected(std::format("Failed to save shortcuts on disk: {}", glz::format_error(error)));
   }
 
+  if (m_writeHook) m_writeHook();
   return {};
 }

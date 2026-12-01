@@ -143,9 +143,21 @@ bool ShortcutService::createShortcut(const QString &name, const QString &icon, c
   return true;
 }
 
-ShortcutService::ShortcutService(const std::filesystem::path &path, OmniDatabase *db) : m_db(path) {
+ShortcutService::ShortcutService(const std::filesystem::path &path, OmniDatabase *db)
+    : m_db(path), m_fileWatcher(path, [this]() { reloadFromDisk(); }) {
+  m_db.setWriteHook([this]() { m_fileWatcher.markSeen(); });
   if (db && m_db.shortcuts().empty()) { migrateFromDatabase(*db); }
   loadAll();
+}
+
+void ShortcutService::reloadFromDisk() {
+  if (!m_db.reload()) {
+    qWarning() << "Ignoring unreadable shortcuts file";
+    return;
+  }
+  loadAll();
+  qInfo() << "Reloaded" << m_shortcuts.size() << "shortcuts changed on disk";
+  emit shortcutsReloaded();
 }
 
 std::shared_ptr<AbstractApplication>

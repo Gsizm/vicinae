@@ -28,6 +28,7 @@ void ManageShortcutsViewHost::initialize() {
   connect(m_shortcutService, &ShortcutService::shortcutSaved, this, &ManageShortcutsViewHost::reload);
   connect(m_shortcutService, &ShortcutService::shortcutUpdated, this, &ManageShortcutsViewHost::reload);
   connect(m_shortcutService, &ShortcutService::shortcutRemoved, this, &ManageShortcutsViewHost::reload);
+  connect(m_shortcutService, &ShortcutService::shortcutsReloaded, this, &ManageShortcutsViewHost::reload);
 
   connect(context()->navigation.get(), &NavigationController::completionValuesChanged, this,
           [this](const ArgumentValues &) { updateExpandedUrl(); });

@@ -2,6 +2,7 @@
 #include <cstdint>
 #include <expected>
 #include <filesystem>
+#include <functional>
 #include <optional>
 #include <span>
 #include <string>
@@ -41,11 +42,15 @@ public:
   shortcut::SerializedShortcut *findById(std::string_view id);
 
   std::expected<void, std::string> setShortcuts(std::span<shortcut::SerializedShortcut> shortcuts);
-  void reload();
+  /// Re-read the file. Keeps the current shortcuts and returns false if the file cannot be parsed.
+  bool reload();
+  /// Called after every successful write of the file.
+  void setWriteHook(std::function<void()> hook) { m_writeHook = std::move(hook); }
 
 private:
   std::expected<std::vector<shortcut::SerializedShortcut>, std::string> loadShortcuts();
   std::string m_buf;
   std::filesystem::path m_path;
   std::vector<shortcut::SerializedShortcut> m_shortcuts;
+  std::function<void()> m_writeHook;
 };

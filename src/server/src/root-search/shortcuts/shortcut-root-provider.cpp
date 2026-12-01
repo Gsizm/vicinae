@@ -134,4 +134,5 @@ ShortcutRootProvider::ShortcutRootProvider(ShortcutService &db) : m_db(db) {
   connect(&db, &ShortcutService::shortcutSaved, this, [this]() { emit itemsChanged(); });
   connect(&db, &ShortcutService::shortcutRemoved, this, [this]() { emit itemsChanged(); });
   connect(&db, &ShortcutService::shortcutUpdated, this, [this]() { emit itemsChanged(); });
+  connect(&db, &ShortcutService::shortcutsReloaded, this, [this]() { emit itemsChanged(); });
 }

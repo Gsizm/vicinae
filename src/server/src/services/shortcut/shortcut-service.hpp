@@ -1,6 +1,7 @@
 #pragma once
 #include "services/shortcut/shortcut-db.hpp"
 #include "services/shortcut/shortcut.hpp"
+#include "services/file-watch/json-file-watcher.hpp"
 #include <qobject.h>
 #include <qtmetamacros.h>
 #include <filesystem>
@@ -16,6 +17,9 @@ class ShortcutService : public QObject {
 
   ShortcutDatabase m_db;
   std::vector<std::shared_ptr<Shortcut>> m_shortcuts;
+  JsonFileWatcher m_fileWatcher;
+
+  void reloadFromDisk();
 
   void loadAll();
   void migrateFromDatabase(OmniDatabase &db);
@@ -41,4 +45,6 @@ signals:
   void shortcutRemoved(const QString &id);
   void shortcutUpdated(const QString &id);
   void shortcutVisited(const QString &id);
+  /// The file was changed by another process and every shortcut was reloaded.
+  void shortcutsReloaded();
 };

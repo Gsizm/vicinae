@@ -46,12 +46,26 @@ SnippetDatabase::SnippetDatabase(const std::filesystem::path &path) : m_path(pat
                 << loaded.error().c_str();
   }
   m_snippets = std::move(loaded).value_or(std::vector<SerializedSnippet>{});
+  migrateExpansionApps();
+}
 
+void SnippetDatabase::migrateExpansionApps() {
   for (auto &snippet : m_snippets) {
     if (!snippet.expansion || !snippet.expansion->apps) continue;
     snippet.apps = std::move(*snippet.expansion->apps);
     snippet.expansion->apps.reset();
   }
+}
+
+bool SnippetDatabase::reload() {
+  auto loaded = loadSnippets();
+  if (!loaded) {
+    qWarning() << "Ignoring unreadable snippet file" << m_path.string() << ":" << loaded.error().c_str();
+    return false;
+  }
+  m_snippets = std::move(loaded).value();
+  migrateExpansionApps();
+  return true;
 }
 
 std::expected<std::vector<SerializedSnippet>, std::string> SnippetDatabase::loadSnippets() {
