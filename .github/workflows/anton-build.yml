@@ -1,0 +1,81 @@
+# Builds Anton's fork for his two machines on free GitHub-hosted runners (public repo):
+#   - Arch Linux package (.pkg.tar.zst) for the Omarchy laptop
+#   - macOS app bundle (ad-hoc signed; re-signed locally with a stable identity on the Mac)
+# Upstream workflows use Depot runners this fork cannot reach; they stay unused here.
+name: Anton build
+
+on:
+  push:
+    branches: [anton]
+  workflow_dispatch:
+
+concurrency:
+  group: anton-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install dependencies
+        run: |
+          pacman -Syu --needed --noconfirm base-devel git cmake ninja nodejs npm jq glaze curl \
+            qt6-base qt6-svg qt6-multimedia qt6-declarative qt6-shadertools qt6-tools layer-shell-qt \
+            libqalculate qtkeychain-qt6 syntax-highlighting wayland-protocols cmark-gfm \
+            protobuf minizip rapidfuzz-cpp extra-cmake-modules
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build package
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          base=$(git describe --tags --abbrev=0 --match 'v*' | sed 's/^v//')
+          n=$(git rev-list --count "v$base"..HEAD)
+          useradd -m builder
+          mkdir -p /tmp/pkg && cp packaging/anton/* /tmp/pkg/ && chown -R builder /tmp/pkg "$GITHUB_WORKSPACE"
+          cd /tmp/pkg
+          sudo -u builder env VICINAE_SRC="$GITHUB_WORKSPACE" VICINAE_VERSION="$base.r$n" \
+            VICINAE_TAG="$base" VICINAE_COMMIT="$(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD)" \
+            makepkg --nodeps --noconfirm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vicinae-arch
+          path: /tmp/pkg/*.pkg.tar.zst
+          retention-days: 30
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-26
+    env:
+      QT_VERSION: 6.11.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/cache@v4
+        with:
+          path: ~/Qt
+          key: qt-macos-${{ env.QT_VERSION }}-${{ hashFiles('scripts/macos-setup.sh') }}
+      - name: Install dependencies
+        run: make mac-deps
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DLTO=ON \
+            -DVICINAE_PROVENANCE=anton-fork \
+            -DLOCAL_AI=ON \
+            -DQT_DIR=$HOME/Qt/$QT_VERSION/macos
+      - name: Build
+        run: cmake --build build --parallel $(sysctl -n hw.ncpu)
+      - name: Bundle
+        run: make mac-bundle
+      - name: Zip app
+        run: ditto -c -k --keepParent build/bin/Vicinae.app Vicinae-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vicinae-macos
+          path: Vicinae-macos.zip
+          retention-days: 30
+          if-no-files-found: error
