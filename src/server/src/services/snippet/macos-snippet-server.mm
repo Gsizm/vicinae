@@ -25,6 +25,11 @@ bool isWordSeparator(char c) {
   return std::isspace(static_cast<unsigned char>(c)) || std::ispunct(static_cast<unsigned char>(c));
 }
 
+bool startsAtWordBoundary(const std::string &text, const std::string &trigger) {
+  const auto start = text.size() - trigger.size();
+  return start == 0 || isWordSeparator(text[start - 1]) || isWordSeparator(trigger.front());
+}
+
 void postKey(CGKeyCode key, bool down, CGEventFlags flags, int delayUs) {
   CGEventRef event = CGEventCreateKeyboardEvent(nullptr, key, down);
   if (!event) { return; }
@@ -247,7 +252,9 @@ void MacosSnippetServer::onKey(int keycode, const std::string &utf8, bool blocki
   for (const auto &snippet : m_snippets) {
     if (snippet.mode == snippet_gen::ExpansionMode::Keydown) {
       if (snippet.trigger.size() > m_text.size()) { continue; }
-      if (m_text.ends_with(snippet.trigger)) {
+      // Antcast: an instant keyword fires only at the start of a word (or when it starts with
+      // punctuation), so "ccu" does not fire inside "accuse".
+      if (m_text.ends_with(snippet.trigger) && startsAtWordBoundary(m_text, snippet.trigger)) {
         emitExpansionLocked(snippet);
         break;
       }
